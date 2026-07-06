@@ -45,4 +45,14 @@ nbdist/
 !*/build/*.java
 !*/build/*.html
 !*/build/*.xml
-pms-ui/
+
+######################################################################
+# Frontend (pms-ui)
+pms-ui/node_modules/
+pms-ui/dist/
+pms-ui/.env.local
+pms-ui/.env.*.local
+pms-ui/npm-debug.log*
+pms-ui/yarn-debug.log*
+pms-ui/yarn-error.log*
+pms-ui/package-lock.json

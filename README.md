@@ -21,6 +21,8 @@ PMS（Property Management System）是一套完整的物业管理解决方案，
 
 ## 🛠️ 技术栈
 
+**后端：**
+
 | 技术 | 版本 | 说明 |
 |------|------|------|
 | Java | 8 | 运行环境 |
@@ -35,10 +37,26 @@ PMS（Property Management System）是一套完整的物业管理解决方案，
 | Hutool | 5.8.23 | 工具库 |
 | Alipay SDK | 4.35.79 | 支付宝支付 |
 
+**前端：**
+
+| 技术 | 版本 | 说明 |
+|------|------|------|
+| Vue | 2.6.12 | 渐进式 JavaScript 框架 |
+| Vue Router | 3.4.9 | 路由管理 |
+| Vuex | 3.6.0 | 状态管理 |
+| Element UI | 2.15.14 | UI 组件库 |
+| Axios | 0.24.0 | HTTP 请求 |
+| ECharts | 5.4.0 | 数据可视化 |
+| Vue CLI | 4.4.6 | 构建工具 |
+
 ## 📁 项目结构
 
 ```
 pms/
+├── pms-ui/             # 前端项目（Vue 2 + Element UI）
+│   ├── src/            # Vue 源码
+│   ├── public/         # 静态资源
+│   └── vue.config.js   # Vue CLI 配置
 ├── pms-admin/          # Web 启动模块（主入口）
 ├── pms-framework/      # 框架核心（Web容器、AOP、Druid）
 ├── pms-system/         # 系统模块（用户、角色、菜单等）
@@ -65,10 +83,15 @@ pms/
 
 ### 环境要求
 
+**后端：**
 - **JDK:** 1.8+
 - **Maven:** 3.6+
 - **MySQL:** 5.7+
 - **Redis:** 5.0+
+
+**前端：**
+- **Node.js:** 8.9+
+- **npm:** 3.0+
 
 ### 1. 克隆项目
 
@@ -125,15 +148,24 @@ java -jar pms-admin/target/pms-admin.jar
 # 运行 pms-admin 模块下的 RuoYiApplication.java
 ```
 
-### 5. 访问
+### 5. 启动前端
 
+```bash
+cd pms-ui
+
+# 安装依赖
+npm install
+
+# 开发模式运行
+npm run dev
+```
+
+### 6. 访问
+
+- **前端页面:** http://localhost:80（默认端口）
 - **后端服务:** http://localhost:8080
 - **Swagger 文档:** http://localhost:8080/swagger-ui/
 - **默认账号:** admin / admin123
-
-## 🔗 前端项目
-
-前端项目请访问：[pms-ui](https://github.com/CodePoet521/pms-ui)
 
 ## 📝 数据库表结构
 

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codepoet.park.mapper.ParkMapper">
+
+    <resultMap type="com.codepoet.park.domain.Park" id="ParkResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="image"    column="image"    />
+        <result property="startBusinessHours"    column="start_business_hours"    />
+        <result property="endBusinessHours"    column="end_business_hours"    />
+        <result property="parkingSpaceNumber"    column="parking_space_number"    />
+        <result property="usedParkingSpaceNumber"    column="used_parking_space_number"    />
+        <result property="address"    column="address"    />
+        <result property="phone"    column="phone"    />
+        <result property="status"    column="status"    />
+        <result property="ruleId"    column="rule_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectParkVo">
+        select id, name, image, start_business_hours, end_business_hours, parking_space_number, used_parking_space_number, address, phone, status, rule_id, create_by, create_time, update_by, update_time from park
+    </sql>
+
+    <select id="selectParkList" parameterType="com.codepoet.park.domain.Park" resultMap="ParkResult">
+        <include refid="selectParkVo"/>
+        <where>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="image != null  and image != ''"> and image = #{image}</if>
+            <if test="startBusinessHours != null  and startBusinessHours != ''"> and start_business_hours = #{startBusinessHours}</if>
+            <if test="endBusinessHours != null  and endBusinessHours != ''"> and end_business_hours = #{endBusinessHours}</if>
+            <if test="parkingSpaceNumber != null  and parkingSpaceNumber != ''"> and parking_space_number = #{parkingSpaceNumber}</if>
+            <if test="usedParkingSpaceNumber != null  and usedParkingSpaceNumber != ''"> and used_parking_space_number = #{usedParkingSpaceNumber}</if>
+            <if test="address != null  and address != ''"> and address = #{address}</if>
+            <if test="phone != null  and phone != ''"> and phone like concat('%', #{phone}, '%')</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="ruleId != null  and ruleId != ''"> and rule_id = #{ruleId}</if>
+        </where>
+    </select>
+
+    <select id="selectParkById" parameterType="Long" resultMap="ParkResult">
+        <include refid="selectParkVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertPark" parameterType="com.codepoet.park.domain.Park" useGeneratedKeys="true" keyProperty="id">
+        insert into park
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="image != null">image,</if>
+            <if test="startBusinessHours != null">start_business_hours,</if>
+            <if test="endBusinessHours != null">end_business_hours,</if>
+            <if test="parkingSpaceNumber != null">parking_space_number,</if>
+            <if test="usedParkingSpaceNumber != null">used_parking_space_number,</if>
+            <if test="address != null">address,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="ruleId != null">rule_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="image != null">#{image},</if>
+            <if test="startBusinessHours != null">#{startBusinessHours},</if>
+            <if test="endBusinessHours != null">#{endBusinessHours},</if>
+            <if test="parkingSpaceNumber != null">#{parkingSpaceNumber},</if>
+            <if test="usedParkingSpaceNumber != null">#{usedParkingSpaceNumber},</if>
+            <if test="address != null">#{address},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="ruleId != null">#{ruleId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePark" parameterType="com.codepoet.park.domain.Park">
+        update park
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="startBusinessHours != null">start_business_hours = #{startBusinessHours},</if>
+            <if test="endBusinessHours != null">end_business_hours = #{endBusinessHours},</if>
+            <if test="parkingSpaceNumber != null">parking_space_number = #{parkingSpaceNumber},</if>
+            <if test="usedParkingSpaceNumber != null">used_parking_space_number = #{usedParkingSpaceNumber},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="ruleId != null">rule_id = #{ruleId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteParkById" parameterType="Long">
+        delete from park where id = #{id}
+    </delete>
+
+    <delete id="deleteParkByIds" parameterType="String">
+        delete from park where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="getAllParkingLoat" resultMap="ParkResult">
+        <include refid="selectParkVo">
+        </include>
+    </select>
+</mapper>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codepoet.pay.mapper.PayFeeSettingMapper">
+
+    <resultMap type="PayFeeSetting" id="PayFeeSettingResult">
+        <result property="feeItemId"    column="fee_item_id"    />
+        <result property="type"    column="type"    />
+    </resultMap>
+
+    <sql id="selectPayFeeSettingVo">
+        select fee_item_id, type from pay_fee_setting
+    </sql>
+
+    <select id="selectPayFeeSettingList" parameterType="PayFeeSetting" resultMap="PayFeeSettingResult">
+        <include refid="selectPayFeeSettingVo"/>
+        <where>
+        </where>
+    </select>
+
+    <select id="selectPayFeeSettingByFeeItemId" parameterType="Long" resultMap="PayFeeSettingResult">
+        <include refid="selectPayFeeSettingVo"/>
+        where fee_item_id = #{feeItemId}
+    </select>
+    <select id="queryDefaultPayFeeItemByType" resultType="java.lang.Long">
+        select fee_item_id from pay_fee_setting where type=#{type}
+    </select>
+
+    <insert id="insertPayFeeSetting" parameterType="PayFeeSetting">
+        insert into pay_fee_setting
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="feeItemId != null">fee_item_id,</if>
+            <if test="type != null">type,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="feeItemId != null">#{feeItemId},</if>
+            <if test="type != null">#{type},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePayFeeSetting" parameterType="PayFeeSetting">
+        update pay_fee_setting
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="type != null">type = #{type},</if>
+        </trim>
+        where fee_item_id = #{feeItemId}
+    </update>
+
+    <delete id="deletePayFeeSettingByFeeItemId" parameterType="Long">
+        delete from pay_fee_setting where fee_item_id = #{feeItemId}
+    </delete>
+
+    <delete id="deletePayFeeSettingByFeeItemIds" parameterType="String">
+        delete from pay_fee_setting where fee_item_id in
+        <foreach item="feeItemId" collection="array" open="(" separator="," close=")">
+            #{feeItemId}
+        </foreach>
+    </delete>
+    <delete id="deletePayFeeSettingByType">
+        delete from pay_fee_setting where type=#{type}
+    </delete>
+<!-- 根据配置项目ID和类型删除默认收费项目-->
+    <delete id="delDefaultPayFeeItem">
+        delete from pay_fee_setting where type=#{type} and fee_item_id=#{id}
+    </delete>
+</mapper>

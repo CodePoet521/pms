@@ -1,0 +1,84 @@
+package com.codepoet.asset.domain;
+
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import com.codepoet.common.annotation.Excel;
+import com.codepoet.common.core.domain.BaseEntity;
+
+/**
+ * 楼栋管理对象 asset_building
+ * 
+ * @author CodePoet
+ * @date 2024-01-13
+ */
+public class AssetBuilding extends BaseEntity
+{
+    private static final long serialVersionUID = 1L;
+
+    /** 编号 */
+    @Excel(name = "编号")
+    private Long id;
+
+    /** 商圈名称 */
+    @Excel(name = "商圈ID")
+    private Long blockId;
+
+    /** 楼栋名称 */
+    @Excel(name = "楼栋名称")
+    private String name;
+
+    /** 楼栋号 */
+    @Excel(name = "楼栋号")
+    private String number;
+
+    public void setId(Long id) 
+    {
+        this.id = id;
+    }
+
+    public Long getId() 
+    {
+        return id;
+    }
+    public void setBlockId(Long blockId) 
+    {
+        this.blockId = blockId;
+    }
+
+    public Long getBlockId() 
+    {
+        return blockId;
+    }
+    public void setName(String name) 
+    {
+        this.name = name;
+    }
+
+    public String getName() 
+    {
+        return name;
+    }
+    public void setNumber(String number) 
+    {
+        this.number = number;
+    }
+
+    public String getNumber() 
+    {
+        return number;
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
+            .append("id", getId())
+            .append("blockId", getBlockId())
+            .append("name", getName())
+            .append("number", getNumber())
+            .append("createTime", getCreateTime())
+            .append("createBy", getCreateBy())
+            .append("updateTime", getUpdateTime())
+            .append("updateBy", getUpdateBy())
+            .toString();
+    }
+}

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codepoet.asset.mapper.AssetHouseMapper">
+
+    <resultMap type="AssetHouse" id="AssetHouseResult">
+        <result property="id" column="id"/>
+        <result property="code" column="code"/>
+        <result property="name" column="name"/>
+        <result property="blockId" column="block_id"/>
+        <result property="buildingId" column="building_id"/>
+        <result property="floor" column="floor"/>
+        <result property="state" column="state"/>
+        <result property="stateEndTime" column="state_end_time"/>
+        <result property="ownerId" column="owner_id"/>
+        <result property="stateCompany" column="state_company"/>
+        <result property="buildingSquare" column="building_square"/>
+        <result property="useSquare" column="use_square"/>
+        <result property="rentFee" column="rent_fee"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+    </resultMap>
+
+    <resultMap type="com.codepoet.asset.vo.AssetHouseVO" id="ExtAssetHouseResult" extends="AssetHouseResult">
+        <result property="blockName" column="block_name"/>
+        <result property="buildingName" column="building_name"/>
+    </resultMap>
+
+    <sql id="selectAssetHouseVo">
+        select id,
+               code,
+               name,
+               block_id,
+               building_id,
+               floor,
+               state,
+               state_end_time,
+               owner_id,
+               state_company,
+               building_square,
+               use_square,
+               rent_fee,
+               remark,
+               create_time,
+               create_by,
+               update_time,
+               update_by
+        from asset_house
+    </sql>
+
+    <select id="selectAssetHouseList" parameterType="AssetHouse" resultMap="ExtAssetHouseResult">
+        SELECT
+        t1.id,
+        t1.code,
+        t1.name,
+        t1.block_id,
+        t3.name as block_name,
+        t1.building_id,
+        t2.name as building_name,
+        t1.floor,
+        t1.state,
+        t1.state_end_time,
+        t1.owner_id,
+        t1.state_company,
+        t1.building_square,
+        t1.use_square,
+        t1.rent_fee,
+        t1.remark,
+        t1.create_time,
+        t1.create_by,
+        t1.update_time,
+        t1.update_by
+        FROM
+        asset_house t1 INNER JOIN asset_building t2 INNER JOIN asset_house_block t3
+        on(t1.building_id=t2.id and t1.block_id=t3.id)
+        <where>
+            <if test="code != null  and code != ''">and t1.code = #{code}</if>
+            <if test="name != null  and name != ''">and t1.name like concat('%', #{name}, '%')</if>
+            <if test="blockId != null ">and t1.block_id = #{blockId}</if>
+            <if test="buildingId != null ">and t1.building_id = #{buildingId}</if>
+            <if test="floor != null  and floor != ''">and t1.floor = #{floor}</if>
+            <if test="state != null  and state != ''">and t1.state = #{state}</if>
+            <if test="stateEndTime != null ">and t1.state_end_time = #{stateEndTime}</if>
+            <if test="ownerId != null ">and t1.owner_id = #{ownerId}</if>
+            <if test="stateCompany != null  and stateCompany != ''">and t1.state_company = #{stateCompany}</if>
+            <if test="buildingSquare != null ">and t1.building_square = #{buildingSquare}</if>
+            <if test="useSquare != null ">and t1.use_square = #{useSquare}</if>
+            <if test="rentFee != null ">and t1.rent_fee = #{rentFee}</if>
+        </where>
+    </select>
+
+    <select id="selectAssetHouseById" parameterType="Long" resultMap="AssetHouseResult">
+        <include refid="selectAssetHouseVo"/>
+        where id = #{id}
+    </select>
+    <resultMap id="ImpResultMap" type="com.codepoet.asset.vo.AssetHouseImpVO">
+        <id property="houseId" column="house_id"/>
+        <result property="houseName" column="house_name"/>
+        <result property="address" column="address"/>
+        <result property="blockName" column="block_name"/>
+        <result property="buildingName" column="building_name"/>
+        <result property="code" column="code"/>
+        <result property="floor" column="floor"/>
+    </resultMap>
+    <!--根据商铺ID查询商铺信息-->
+    <select id="queryAllResourceByHouseId" resultMap="ImpResultMap">
+        select t1.id   as house_id,
+               t1.name as house_name,
+               t2.address,
+               t2.name as block_name,
+               t3.name as building_name,
+               t1.code,
+               t1.floor
+        from asset_house t1
+                 inner join asset_house_block t2
+                 inner join asset_building t3
+                            on (t1.block_id = t2.id and t1.building_id = t3.id)
+        where t1.id = ${id}
+    </select>
+
+    <insert id="insertAssetHouse" parameterType="AssetHouse" useGeneratedKeys="true" keyProperty="id">
+        insert into asset_house
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="code != null and code != ''">code,</if>
+            <if test="name != null">name,</if>
+            <if test="blockId != null">block_id,</if>
+            <if test="buildingId != null">building_id,</if>
+            <if test="floor != null and floor != ''">floor,</if>
+            <if test="state != null and state != ''">state,</if>
+            <if test="stateEndTime != null">state_end_time,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="stateCompany != null">state_company,</if>
+            <if test="buildingSquare != null">building_square,</if>
+            <if test="useSquare != null">use_square,</if>
+            <if test="rentFee != null">rent_fee,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="code != null and code != ''">#{code},</if>
+            <if test="name != null">#{name},</if>
+            <if test="blockId != null">#{blockId},</if>
+            <if test="buildingId != null">#{buildingId},</if>
+            <if test="floor != null and floor != ''">#{floor},</if>
+            <if test="state != null and state != ''">#{state},</if>
+            <if test="stateEndTime != null">#{stateEndTime},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="stateCompany != null">#{stateCompany},</if>
+            <if test="buildingSquare != null">#{buildingSquare},</if>
+            <if test="useSquare != null">#{useSquare},</if>
+            <if test="rentFee != null">#{rentFee},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateAssetHouse" parameterType="AssetHouse">
+        update asset_house
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="code != null and code != ''">code = #{code},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="blockId != null">block_id = #{blockId},</if>
+            <if test="buildingId != null">building_id = #{buildingId},</if>
+            <if test="floor != null and floor != ''">floor = #{floor},</if>
+            <if test="state != null and state != ''">state = #{state},</if>
+            <if test="stateEndTime != null">state_end_time = #{stateEndTime},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="stateCompany != null">state_company = #{stateCompany},</if>
+            <if test="buildingSquare != null">building_square = #{buildingSquare},</if>
+            <if test="useSquare != null">use_square = #{useSquare},</if>
+            <if test="rentFee != null">rent_fee = #{rentFee},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateAssetHouseWithNull" parameterType="AssetHouse">
+        update asset_house
+        <trim prefix="SET" suffixOverrides=",">
+            code = #{code},
+            name = #{name},
+            block_id = #{blockId},
+            building_id = #{buildingId},
+            floor = #{floor},
+            state = #{state},
+            state_end_time = #{stateEndTime},
+            owner_id = #{ownerId},
+            state_company = #{stateCompany},
+            building_square = #{buildingSquare},
+            use_square = #{useSquare},
+            rent_fee = #{rentFee},
+            remark = #{remark},
+            create_time = #{createTime},
+            create_by = #{createBy},
+           update_time = #{updateTime},
+            update_by = #{updateBy}
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAssetHouseById" parameterType="Long">
+        delete
+        from asset_house
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteAssetHouseByIds" parameterType="String">
+        delete from asset_house where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
