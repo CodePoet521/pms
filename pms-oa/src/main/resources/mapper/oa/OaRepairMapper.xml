@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codepoet.oa.mapper.OaRepairMapper">
+
+    <resultMap type="OaRepair" id="OaRepairResult">
+        <result property="id"    column="id"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="no"    column="no"    />
+        <result property="title"    column="title"    />
+        <result property="applyPhone"    column="apply_phone"    />
+        <result property="applyName"    column="apply_name"    />
+        <result property="applyCategory"    column="apply_category"    />
+        <result property="applyContent"    column="apply_content"    />
+        <result property="applyHouse"    column="apply_house"    />
+        <result property="applyTime"    column="apply_time"    />
+        <result property="applyImg"    column="apply_img"    />
+        <result property="appointmentTime"    column="appointment_time"    />
+        <result property="appContent"    column="app_content"    />
+        <result property="appTime"    column="app_time"    />
+        <result property="confirmContent"    column="confirm_content"    />
+        <result property="repairUser"    column="repair_user"    />
+        <result property="repairUserName"    column="repair_user_name"    />
+        <result property="repairMaterialsFee"    column="repair_materials_fee"    />
+        <result property="repairServiceFee"    column="repair_service_fee"    />
+        <result property="repairContent"    column="repair_content"    />
+        <result property="ownerScoreRemark"    column="owner_score_remark"    />
+        <result property="ownerScore"    column="owner_score"    />
+        <result property="repairState"    column="repair_state"    />
+        <result property="returnState"    column="return_state"    />
+        <result property="returnResult"    column="return_result"    />
+        <result property="returnRemark"    column="return_remark"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="timeConsum"    column="time_consum"    />
+        <result property="priority"    column="priority"    />
+        <result property="client"    column="client"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectOaRepairVo">
+        select id, owner_id, no, title, apply_phone, apply_name, apply_category, apply_content, apply_house, apply_time, apply_img, appointment_time, app_content, app_time, confirm_content, repair_user, repair_user_name, repair_materials_fee, repair_service_fee, repair_content, owner_score_remark, owner_score, repair_state, return_state, return_result, return_remark, end_time, time_consum, priority, client, remark, create_by, create_time, update_by, update_time from oa_repair
+    </sql>
+
+    <select id="selectOaRepairList" parameterType="OaRepair" resultMap="OaRepairResult">
+        <include refid="selectOaRepairVo"/>
+        <where>
+            <if test="ownerId != null "> and owner_id = #{ownerId}</if>
+            <if test="no != null  and no != ''"> and no like concat('%', #{no}, '%')</if>
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="applyPhone != null  and applyPhone != ''"> and apply_phone like concat('%', #{applyPhone}, '%')</if>
+            <if test="applyName != null  and applyName != ''"> and apply_name like concat('%', #{applyName}, '%')</if>
+            <if test="applyCategory != null  and applyCategory != ''"> and apply_category = #{applyCategory}</if>
+            <if test="applyContent != null  and applyContent != ''"> and apply_content = #{applyContent}</if>
+            <if test="applyHouse != null  and applyHouse != ''"> and apply_house like concat('%', #{applyHouse}, '%')</if>
+            <if test="applyTime != null "> and apply_time = #{applyTime}</if>
+            <if test="applyImg != null  and applyImg != ''"> and apply_img = #{applyImg}</if>
+            <if test="appointmentTime != null "> and appointment_time = #{appointmentTime}</if>
+            <if test="appContent != null  and appContent != ''"> and app_content = #{appContent}</if>
+            <if test="appTime != null "> and app_time = #{appTime}</if>
+            <if test="confirmContent != null  and confirmContent != ''"> and confirm_content = #{confirmContent}</if>
+            <if test="repairUser != null  and repairUser != ''"> and repair_user = #{repairUser}</if>
+            <if test="repairUserName != null  and repairUserName != ''"> and repair_user_name like concat('%', #{repairUserName}, '%')</if>
+            <if test="repairMaterialsFee != null "> and repair_materials_fee = #{repairMaterialsFee}</if>
+            <if test="repairServiceFee != null "> and repair_service_fee = #{repairServiceFee}</if>
+            <if test="repairContent != null  and repairContent != ''"> and repair_content = #{repairContent}</if>
+            <if test="ownerScoreRemark != null  and ownerScoreRemark != ''"> and owner_score_remark = #{ownerScoreRemark}</if>
+            <if test="ownerScore != null  and ownerScore != ''"> and owner_score = #{ownerScore}</if>
+            <if test="repairState != null  and repairState != ''"> and repair_state = #{repairState}</if>
+            <if test="returnState != null  and returnState != ''"> and return_state = #{returnState}</if>
+            <if test="returnResult != null  and returnResult != ''"> and return_result = #{returnResult}</if>
+            <if test="returnRemark != null  and returnRemark != ''"> and return_remark = #{returnRemark}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="timeConsum != null "> and time_consum = #{timeConsum}</if>
+            <if test="priority != null "> and priority = #{priority}</if>
+            <if test="client != null  and client != ''"> and client = #{client}</if>
+        </where>
+    </select>
+
+    <select id="selectOaRepairById" parameterType="Long" resultMap="OaRepairResult">
+        <include refid="selectOaRepairVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertOaRepair" parameterType="OaRepair" useGeneratedKeys="true" keyProperty="id">
+        insert into oa_repair
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ownerId != null">owner_id,</if>
+            <if test="no != null">no,</if>
+            <if test="title != null">title,</if>
+            <if test="applyPhone != null">apply_phone,</if>
+            <if test="applyName != null">apply_name,</if>
+            <if test="applyCategory != null">apply_category,</if>
+            <if test="applyContent != null">apply_content,</if>
+            <if test="applyHouse != null">apply_house,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="applyImg != null">apply_img,</if>
+            <if test="appointmentTime != null">appointment_time,</if>
+            <if test="appContent != null">app_content,</if>
+            <if test="appTime != null">app_time,</if>
+            <if test="confirmContent != null">confirm_content,</if>
+            <if test="repairUser != null">repair_user,</if>
+            <if test="repairUserName != null">repair_user_name,</if>
+            <if test="repairMaterialsFee != null">repair_materials_fee,</if>
+            <if test="repairServiceFee != null">repair_service_fee,</if>
+            <if test="repairContent != null">repair_content,</if>
+            <if test="ownerScoreRemark != null">owner_score_remark,</if>
+            <if test="ownerScore != null">owner_score,</if>
+            <if test="repairState != null">repair_state,</if>
+            <if test="returnState != null">return_state,</if>
+            <if test="returnResult != null">return_result,</if>
+            <if test="returnRemark != null">return_remark,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="timeConsum != null">time_consum,</if>
+            <if test="priority != null">priority,</if>
+            <if test="client != null">client,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="no != null">#{no},</if>
+            <if test="title != null">#{title},</if>
+            <if test="applyPhone != null">#{applyPhone},</if>
+            <if test="applyName != null">#{applyName},</if>
+            <if test="applyCategory != null">#{applyCategory},</if>
+            <if test="applyContent != null">#{applyContent},</if>
+            <if test="applyHouse != null">#{applyHouse},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="applyImg != null">#{applyImg},</if>
+            <if test="appointmentTime != null">#{appointmentTime},</if>
+            <if test="appContent != null">#{appContent},</if>
+            <if test="appTime != null">#{appTime},</if>
+            <if test="confirmContent != null">#{confirmContent},</if>
+            <if test="repairUser != null">#{repairUser},</if>
+            <if test="repairUserName != null">#{repairUserName},</if>
+            <if test="repairMaterialsFee != null">#{repairMaterialsFee},</if>
+            <if test="repairServiceFee != null">#{repairServiceFee},</if>
+            <if test="repairContent != null">#{repairContent},</if>
+            <if test="ownerScoreRemark != null">#{ownerScoreRemark},</if>
+            <if test="ownerScore != null">#{ownerScore},</if>
+            <if test="repairState != null">#{repairState},</if>
+            <if test="returnState != null">#{returnState},</if>
+            <if test="returnResult != null">#{returnResult},</if>
+            <if test="returnRemark != null">#{returnRemark},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="timeConsum != null">#{timeConsum},</if>
+            <if test="priority != null">#{priority},</if>
+            <if test="client != null">#{client},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateOaRepair" parameterType="OaRepair">
+        update oa_repair
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="no != null">no = #{no},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="applyPhone != null">apply_phone = #{applyPhone},</if>
+            <if test="applyName != null">apply_name = #{applyName},</if>
+            <if test="applyCategory != null">apply_category = #{applyCategory},</if>
+            <if test="applyContent != null">apply_content = #{applyContent},</if>
+            <if test="applyHouse != null">apply_house = #{applyHouse},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="applyImg != null">apply_img = #{applyImg},</if>
+            <if test="appointmentTime != null">appointment_time = #{appointmentTime},</if>
+            <if test="appContent != null">app_content = #{appContent},</if>
+            <if test="appTime != null">app_time = #{appTime},</if>
+            <if test="confirmContent != null">confirm_content = #{confirmContent},</if>
+            <if test="repairUser != null">repair_user = #{repairUser},</if>
+            <if test="repairUserName != null">repair_user_name = #{repairUserName},</if>
+            <if test="repairMaterialsFee != null">repair_materials_fee = #{repairMaterialsFee},</if>
+            <if test="repairServiceFee != null">repair_service_fee = #{repairServiceFee},</if>
+            <if test="repairContent != null">repair_content = #{repairContent},</if>
+            <if test="ownerScoreRemark != null">owner_score_remark = #{ownerScoreRemark},</if>
+            <if test="ownerScore != null">owner_score = #{ownerScore},</if>
+            <if test="repairState != null">repair_state = #{repairState},</if>
+            <if test="returnState != null">return_state = #{returnState},</if>
+            <if test="returnResult != null">return_result = #{returnResult},</if>
+            <if test="returnRemark != null">return_remark = #{returnRemark},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="timeConsum != null">time_consum = #{timeConsum},</if>
+            <if test="priority != null">priority = #{priority},</if>
+            <if test="client != null">client = #{client},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOaRepairById" parameterType="Long">
+        delete from oa_repair where id = #{id}
+    </delete>
+
+    <delete id="deleteOaRepairByIds" parameterType="String">
+        delete from oa_repair where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

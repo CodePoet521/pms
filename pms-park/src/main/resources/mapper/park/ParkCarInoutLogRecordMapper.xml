@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codepoet.park.mapper.ParkCarInoutLogRecordMapper">
+
+    <resultMap type="com.codepoet.park.domain.ParkCarInoutLogRecord" id="ParkCarInoutLogRecordResult">
+        <result property="id"    column="id"    />
+        <result property="numberPlate"    column="number_plate"    />
+        <result property="parkId"    column="park_id"    />
+        <result property="phone"    column="phone"    />
+        <result property="state"    column="state"    />
+        <result property="type"    column="type"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="ownerName"    column="owner_name"    />
+        <result property="user"    column="user"    />
+        <result property="checkpointId"    column="checkpoint_id"    />
+        <result property="checkpointName"    column="checkpoint_name"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectParkCarInoutLogRecordVo">
+        select id, number_plate, park_id, phone, state, type, owner_id, owner_name, user, checkpoint_id, checkpoint_name, start_time, end_time, remark, create_by, create_time, update_by, update_time from park_car_inout_log_record
+    </sql>
+
+    <select id="selectParkCarInoutLogRecordList" parameterType="com.codepoet.park.domain.ParkCarInoutLogRecord" resultMap="ParkCarInoutLogRecordResult">
+        <include refid="selectParkCarInoutLogRecordVo"/>
+        <where>
+            <if test="numberPlate != null  and numberPlate != ''"> and number_plate like concat('%', #{numberPlate}, '%')</if>
+            <if test="parkId != null "> and park_id = #{parkId}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+        </where>
+    </select>
+
+    <select id="selectParkCarInoutLogRecordById" parameterType="Long" resultMap="ParkCarInoutLogRecordResult">
+        <include refid="selectParkCarInoutLogRecordVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertParkCarInoutLogRecord" parameterType="com.codepoet.park.domain.ParkCarInoutLogRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into park_car_inout_log_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="numberPlate != null and numberPlate != ''">number_plate,</if>
+            <if test="parkId != null">park_id,</if>
+            <if test="phone != null">phone,</if>
+            <if test="state != null">state,</if>
+            <if test="type != null">type,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="ownerName != null">owner_name,</if>
+            <if test="user != null">user,</if>
+            <if test="checkpointId != null">checkpoint_id,</if>
+            <if test="checkpointName != null">checkpoint_name,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="numberPlate != null and numberPlate != ''">#{numberPlate},</if>
+            <if test="parkId != null">#{parkId},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="state != null">#{state},</if>
+            <if test="type != null">#{type},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="ownerName != null">#{ownerName},</if>
+            <if test="user != null">#{user},</if>
+            <if test="checkpointId != null">#{checkpointId},</if>
+            <if test="checkpointName != null">#{checkpointName},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateParkCarInoutLogRecord" parameterType="com.codepoet.park.domain.ParkCarInoutLogRecord">
+        update park_car_inout_log_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="numberPlate != null and numberPlate != ''">number_plate = #{numberPlate},</if>
+            <if test="parkId != null">park_id = #{parkId},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="ownerName != null">owner_name = #{ownerName},</if>
+            <if test="user != null">user = #{user},</if>
+            <if test="checkpointId != null">checkpoint_id = #{checkpointId},</if>
+            <if test="checkpointName != null">checkpoint_name = #{checkpointName},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteParkCarInoutLogRecordById" parameterType="Long">
+        delete from park_car_inout_log_record where id = #{id}
+    </delete>
+
+    <delete id="deleteParkCarInoutLogRecordByIds" parameterType="String">
+        delete from park_car_inout_log_record where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

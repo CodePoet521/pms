@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codepoet.stat.mapper.StatMapper">
+    <!--查询工作台的商铺租售比例数据-->
+    <select id="queryHouseState" resultType="com.codepoet.stat.vo.BasePieVO">
+        select t1.dict_label as name, IFNULL(t2.value, 0) as value
+        from (select dict_label, dict_value from sys_dict_data where dict_type = 'asset_house_state') as t1
+                 left join
+                 (select state, count(1) as value from asset_house GROUP BY state) t2
+                 on (t1.dict_value = t2.state)
+    </select>
+</mapper>

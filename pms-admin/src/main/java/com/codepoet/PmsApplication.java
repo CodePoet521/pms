@@ -1,0 +1,21 @@
+package com.codepoet;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+
+/**
+ * 启动程序
+ * 
+ * @author CodePoet
+ */
+@SpringBootApplication(exclude = { DataSourceAutoConfiguration.class })
+public class PmsApplication
+{
+    public static void main(String[] args)
+    {
+        // System.setProperty("spring.devtools.restart.enabled", "false");
+        SpringApplication.run(PmsApplication.class, args);
+        System.out.println("(♥◠‿◠)ﾉﾞ  智慧物业启动成功   ლ(´ڡ`ლ)ﾞ");
+    }
+}

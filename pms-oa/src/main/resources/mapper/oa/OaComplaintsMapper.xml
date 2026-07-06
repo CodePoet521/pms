@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codepoet.oa.mapper.OaComplaintsMapper">
+
+    <resultMap type="OaComplaints" id="OaComplaintsResult">
+        <result property="id"    column="id"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="no"    column="no"    />
+        <result property="title"    column="title"    />
+        <result property="applyPhone"    column="apply_phone"    />
+        <result property="applyName"    column="apply_name"    />
+        <result property="applyCategory"    column="apply_category"    />
+        <result property="applyContent"    column="apply_content"    />
+        <result property="applyRequirements"    column="apply_requirements"    />
+        <result property="applyHouse"    column="apply_house"    />
+        <result property="applyTime"    column="apply_time"    />
+        <result property="applyImg"    column="apply_img"    />
+        <result property="appContent"    column="app_content"    />
+        <result property="appTime"    column="app_time"    />
+        <result property="confirmContent"    column="confirm_content"    />
+        <result property="assigneeUser"    column="assignee_user"    />
+        <result property="assigneeUserName"    column="assignee_user_name"    />
+        <result property="assigneeContent"    column="assignee_content"    />
+        <result property="complaintsState"    column="complaints_state"    />
+        <result property="ownerScore"    column="owner_score"    />
+        <result property="ownerScoreRemark"    column="owner_score_remark"    />
+        <result property="returnState"    column="return_state"    />
+        <result property="returnResult"    column="return_result"    />
+        <result property="returnRemark"    column="return_remark"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="timeConsum"    column="time_consum"    />
+        <result property="priority"    column="priority"    />
+        <result property="state"    column="state"    />
+        <result property="client"    column="client"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectOaComplaintsVo">
+        select id, owner_id, no, title, apply_phone, apply_name, apply_category, apply_content, apply_requirements, apply_house, apply_time, apply_img, app_content, app_time, confirm_content, assignee_user, assignee_user_name, assignee_content, complaints_state, owner_score, owner_score_remark, return_state, return_result, return_remark, end_time, time_consum, priority, state, client, remark, create_by, create_time, update_by, update_time from oa_complaints
+    </sql>
+
+    <select id="selectOaComplaintsList" parameterType="OaComplaints" resultMap="OaComplaintsResult">
+        <include refid="selectOaComplaintsVo"/>
+        <where>
+            <if test="ownerId != null "> and owner_id = #{ownerId}</if>
+            <if test="no != null  and no != ''"> and no like concat('%', #{no}, '%')</if>
+            <if test="title != null  and title != ''"> and title like concat('%', #{title}, '%')</if>
+            <if test="applyPhone != null  and applyPhone != ''"> and apply_phone like concat('%', #{applyPhone}, '%')</if>
+            <if test="applyName != null  and applyName != ''"> and apply_name like concat('%', #{applyName}, '%')</if>
+            <if test="applyCategory != null  and applyCategory != ''"> and apply_category = #{applyCategory}</if>
+            <if test="applyContent != null  and applyContent != ''"> and apply_content = #{applyContent}</if>
+            <if test="applyRequirements != null  and applyRequirements != ''"> and apply_requirements = #{applyRequirements}</if>
+            <if test="applyHouse != null  and applyHouse != ''"> and apply_house = #{applyHouse}</if>
+            <if test="applyTime != null "> and apply_time = #{applyTime}</if>
+            <if test="applyImg != null  and applyImg != ''"> and apply_img = #{applyImg}</if>
+            <if test="appContent != null  and appContent != ''"> and app_content = #{appContent}</if>
+            <if test="appTime != null "> and app_time = #{appTime}</if>
+            <if test="confirmContent != null  and confirmContent != ''"> and confirm_content = #{confirmContent}</if>
+            <if test="assigneeUser != null  and assigneeUser != ''"> and assignee_user = #{assigneeUser}</if>
+            <if test="assigneeUserName != null  and assigneeUserName != ''"> and assignee_user_name like concat('%', #{assigneeUserName}, '%')</if>
+            <if test="assigneeContent != null  and assigneeContent != ''"> and assignee_content = #{assigneeContent}</if>
+            <if test="complaintsState != null  and complaintsState != ''"> and complaints_state = #{complaintsState}</if>
+            <if test="ownerScore != null  and ownerScore != ''"> and owner_score = #{ownerScore}</if>
+            <if test="ownerScoreRemark != null  and ownerScoreRemark != ''"> and owner_score_remark = #{ownerScoreRemark}</if>
+            <if test="returnState != null  and returnState != ''"> and return_state = #{returnState}</if>
+            <if test="returnResult != null  and returnResult != ''"> and return_result = #{returnResult}</if>
+            <if test="returnRemark != null  and returnRemark != ''"> and return_remark = #{returnRemark}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="timeConsum != null "> and time_consum = #{timeConsum}</if>
+            <if test="priority != null "> and priority = #{priority}</if>
+            <if test="state != null  and state != ''"> and state = #{state}</if>
+            <if test="client != null  and client != ''"> and client = #{client}</if>
+        </where>
+    </select>
+
+    <select id="selectOaComplaintsById" parameterType="Long" resultMap="OaComplaintsResult">
+        <include refid="selectOaComplaintsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertOaComplaints" parameterType="OaComplaints" useGeneratedKeys="true" keyProperty="id">
+        insert into oa_complaints
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ownerId != null">owner_id,</if>
+            <if test="no != null">no,</if>
+            <if test="title != null">title,</if>
+            <if test="applyPhone != null">apply_phone,</if>
+            <if test="applyName != null">apply_name,</if>
+            <if test="applyCategory != null">apply_category,</if>
+            <if test="applyContent != null">apply_content,</if>
+            <if test="applyRequirements != null">apply_requirements,</if>
+            <if test="applyHouse != null">apply_house,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="applyImg != null">apply_img,</if>
+            <if test="appContent != null">app_content,</if>
+            <if test="appTime != null">app_time,</if>
+            <if test="confirmContent != null">confirm_content,</if>
+            <if test="assigneeUser != null">assignee_user,</if>
+            <if test="assigneeUserName != null">assignee_user_name,</if>
+            <if test="assigneeContent != null">assignee_content,</if>
+            <if test="complaintsState != null">complaints_state,</if>
+            <if test="ownerScore != null">owner_score,</if>
+            <if test="ownerScoreRemark != null">owner_score_remark,</if>
+            <if test="returnState != null">return_state,</if>
+            <if test="returnResult != null">return_result,</if>
+            <if test="returnRemark != null">return_remark,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="timeConsum != null">time_consum,</if>
+            <if test="priority != null">priority,</if>
+            <if test="state != null">state,</if>
+            <if test="client != null">client,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="no != null">#{no},</if>
+            <if test="title != null">#{title},</if>
+            <if test="applyPhone != null">#{applyPhone},</if>
+            <if test="applyName != null">#{applyName},</if>
+            <if test="applyCategory != null">#{applyCategory},</if>
+            <if test="applyContent != null">#{applyContent},</if>
+            <if test="applyRequirements != null">#{applyRequirements},</if>
+            <if test="applyHouse != null">#{applyHouse},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="applyImg != null">#{applyImg},</if>
+            <if test="appContent != null">#{appContent},</if>
+            <if test="appTime != null">#{appTime},</if>
+            <if test="confirmContent != null">#{confirmContent},</if>
+            <if test="assigneeUser != null">#{assigneeUser},</if>
+            <if test="assigneeUserName != null">#{assigneeUserName},</if>
+            <if test="assigneeContent != null">#{assigneeContent},</if>
+            <if test="complaintsState != null">#{complaintsState},</if>
+            <if test="ownerScore != null">#{ownerScore},</if>
+            <if test="ownerScoreRemark != null">#{ownerScoreRemark},</if>
+            <if test="returnState != null">#{returnState},</if>
+            <if test="returnResult != null">#{returnResult},</if>
+            <if test="returnRemark != null">#{returnRemark},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="timeConsum != null">#{timeConsum},</if>
+            <if test="priority != null">#{priority},</if>
+            <if test="state != null">#{state},</if>
+            <if test="client != null">#{client},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateOaComplaints" parameterType="OaComplaints">
+        update oa_complaints
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="no != null">no = #{no},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="applyPhone != null">apply_phone = #{applyPhone},</if>
+            <if test="applyName != null">apply_name = #{applyName},</if>
+            <if test="applyCategory != null">apply_category = #{applyCategory},</if>
+            <if test="applyContent != null">apply_content = #{applyContent},</if>
+            <if test="applyRequirements != null">apply_requirements = #{applyRequirements},</if>
+            <if test="applyHouse != null">apply_house = #{applyHouse},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="applyImg != null">apply_img = #{applyImg},</if>
+            <if test="appContent != null">app_content = #{appContent},</if>
+            <if test="appTime != null">app_time = #{appTime},</if>
+            <if test="confirmContent != null">confirm_content = #{confirmContent},</if>
+            <if test="assigneeUser != null">assignee_user = #{assigneeUser},</if>
+            <if test="assigneeUserName != null">assignee_user_name = #{assigneeUserName},</if>
+            <if test="assigneeContent != null">assignee_content = #{assigneeContent},</if>
+            <if test="complaintsState != null">complaints_state = #{complaintsState},</if>
+            <if test="ownerScore != null">owner_score = #{ownerScore},</if>
+            <if test="ownerScoreRemark != null">owner_score_remark = #{ownerScoreRemark},</if>
+            <if test="returnState != null">return_state = #{returnState},</if>
+            <if test="returnResult != null">return_result = #{returnResult},</if>
+            <if test="returnRemark != null">return_remark = #{returnRemark},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="timeConsum != null">time_consum = #{timeConsum},</if>
+            <if test="priority != null">priority = #{priority},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="client != null">client = #{client},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOaComplaintsById" parameterType="Long">
+        delete from oa_complaints where id = #{id}
+    </delete>
+
+    <delete id="deleteOaComplaintsByIds" parameterType="String">
+        delete from oa_complaints where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codepoet.pay.mapper.PayPrestoreMapper">
+
+    <resultMap type="PayPrestore" id="PayPrestoreResult">
+        <result property="id"    column="id"    />
+        <result property="feeUserId"    column="fee_user_id"    />
+        <result property="feeUserName"    column="fee_user_name"    />
+        <result property="amt"    column="amt"    />
+        <result property="payType"    column="pay_type"    />
+        <result property="type"    column="type"    />
+        <result property="state"    column="state"    />
+        <result property="remark"    column="remark"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectPayPrestoreVo">
+        select id, fee_user_id, fee_user_name, amt, pay_type, type, state, remark, order_no, create_time, create_by, update_time, update_by from pay_prestore
+    </sql>
+
+    <select id="selectPayPrestoreList" parameterType="PayPrestore" resultMap="PayPrestoreResult">
+        <include refid="selectPayPrestoreVo"/>
+        <where>
+            <if test="feeUserId != null "> and fee_user_id = #{feeUserId}</if>
+            <if test="feeUserName != null  and feeUserName != ''"> and fee_user_name like concat('%', #{feeUserName}, '%')</if>
+            <if test="amt != null "> and amt = #{amt}</if>
+            <if test="payType != null  and payType != ''"> and pay_type = #{payType}</if>
+            <if test="type != null  and type != ''"> and type = #{type}</if>
+            <if test="state != null  and state != ''"> and state = #{state}</if>
+            <if test="orderNo != null  and orderNo != ''"> and order_no like concat('%', #{orderNo}, '%')</if>
+        </where>
+    </select>
+
+    <select id="selectPayPrestoreById" parameterType="Long" resultMap="PayPrestoreResult">
+        <include refid="selectPayPrestoreVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertPayPrestore" parameterType="PayPrestore" useGeneratedKeys="true" keyProperty="id">
+        insert into pay_prestore
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="feeUserId != null">fee_user_id,</if>
+            <if test="feeUserName != null">fee_user_name,</if>
+            <if test="amt != null">amt,</if>
+            <if test="payType != null">pay_type,</if>
+            <if test="type != null">type,</if>
+            <if test="state != null">state,</if>
+            <if test="remark != null">remark,</if>
+            <if test="orderNo != null">order_no,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="feeUserId != null">#{feeUserId},</if>
+            <if test="feeUserName != null">#{feeUserName},</if>
+            <if test="amt != null">#{amt},</if>
+            <if test="payType != null">#{payType},</if>
+            <if test="type != null">#{type},</if>
+            <if test="state != null">#{state},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="orderNo != null">#{orderNo},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePayPrestore" parameterType="PayPrestore">
+        update pay_prestore
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="feeUserId != null">fee_user_id = #{feeUserId},</if>
+            <if test="feeUserName != null">fee_user_name = #{feeUserName},</if>
+            <if test="amt != null">amt = #{amt},</if>
+            <if test="payType != null">pay_type = #{payType},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="orderNo != null">order_no = #{orderNo},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePayPrestoreById" parameterType="Long">
+        delete from pay_prestore where id = #{id}
+    </delete>
+
+    <delete id="deletePayPrestoreByIds" parameterType="String">
+        delete from pay_prestore where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
